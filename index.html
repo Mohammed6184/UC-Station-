@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UC Station | Elite Charging</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+body{
+    font-family:'Cairo',sans-serif;
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:flex-start;
+    overflow-x:hidden;
+    background:#000;
+}
+
+/* الخلفية الأصلية */
+body::before{
+    content:"";
+    position:fixed;
+    width:100%;
+    height:100%;
+    top:0;
+    left:0;
+    background:
+    linear-gradient(rgba(0,0,0,0.7),rgba(0,0,0,0.6)),
+    url('pubg-bg.jpg');
+    background-size:cover;
+    background-position:center;
+    filter:brightness(0.85);
+    z-index:-3;
+}
+
+/* شدات UC متساقطة */
+.uc-fall{
+    position:fixed;
+    width:100%;
+    height:100%;
+    z-index:-2;
+}
+.uc{
+    position:absolute;
+    width:35px;
+    height:35px;
+    background:url('uc.png') no-repeat center/contain;
+    animation:fall linear infinite;
+    filter:drop-shadow(0 0 4px gold);
+}
+@keyframes fall{
+    0%{transform:translateY(-10%) rotate(0);opacity:0;}
+    20%{opacity:1;}
+    100%{transform:translateY(110vh) rotate(360deg);opacity:0;}
+}
+
+/* الحاوية */
+.container{
+    width:90%;
+    max-width:800px;
+    background:rgba(0,0,0,0.7);
+    backdrop-filter:blur(12px);
+    border-radius:30px;
+    padding:25px;
+    border:1px solid rgba(255,215,0,0.4);
+    box-shadow:0 0 40px rgba(0,0,0,0.8);
+    text-align:center;
+    margin-top:20px;
+}
+
+/* اسم المتجر مع لوجو */
+.title{
+    font-size:48px;
+    font-weight:900;
+    background:linear-gradient(135deg,#fff,#ffd700,#ffb300);
+    -webkit-background-clip:text;
+    color:transparent;
+    text-shadow:0 0 10px rgba(255,215,0,0.8);
+    animation:glow 2s infinite alternate;
+}
+@keyframes glow{
+    from{transform:scale(1);}
+    to{transform:scale(1.03);}
+}
+.title-logo{
+    width:40px;
+    vertical-align:middle;
+    margin:0 8px;
+    filter:drop-shadow(0 0 8px gold);
+}
+
+/* الشعار */
+.slogan{
+    margin-top:6px;
+    color:#FFD700;
+    font-size:14px;
+    letter-spacing:1px;
+}
+
+/* كروت UC مع صورة صغيرة */
+.cards{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+    gap:15px;
+    margin-top:25px;
+}
+.card{
+    background:rgba(255,215,0,0.12);
+    border:1px solid rgba(255,215,0,0.35);
+    border-radius:18px;
+    padding:12px;
+    transition:0.3s;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:8px;
+}
+.card:hover{
+    transform:translateY(-5px);
+    box-shadow:0 0 15px gold;
+}
+.uc-num{
+    font-size:20px;
+    font-weight:900;
+    color:#fff;
+}
+.price{
+    color:#ffd700;
+    font-weight:700;
+    font-size:16px;
+}
+
+/* صورة صغيرة بجانب العدد */
+.uc-img{
+    width:30px;
+    height:30px;
+}
+
+/* صورة الدفع الأصلية */
+.payment-image{
+    margin-top:20px;
+}
+.payment-image img{
+    width:100%;
+    border-radius:20px;
+    box-shadow:0 0 20px rgba(255,215,0,0.6);
+}
+
+/* زر Messenger */
+.messenger-btn{
+    display:inline-block;
+    margin-top:18px;
+    background:linear-gradient(135deg,#0084ff,#00c6ff);
+    color:#fff;
+    padding:10px 22px;
+    border-radius:40px;
+    font-weight:700;
+    font-size:16px;
+    text-decoration:none;
+    box-shadow:0 0 15px rgba(0,132,255,0.7);
+    transition:0.3s;
+}
+.messenger-btn:hover{
+    transform:scale(1.1);
+}
+
+/* Responsive adjustments */
+@media(max-width:480px){
+    .title{font-size:36px;}
+    .title-logo{width:28px;margin:0 4px;}
+    .uc-num{font-size:18px;}
+    .price{font-size:14px;}
+    .cards{gap:8px;}
+    .uc-img{width:24px;height:24px;}
+}
+</style>
+</head>
+<body>
+
+<!-- شدات UC -->
+<div class="uc-fall">
+    <div class="uc" style="left:5%;animation-duration:8s;"></div>
+    <div class="uc" style="left:20%;animation-duration:10s;"></div>
+    <div class="uc" style="left:35%;animation-duration:12s;"></div>
+    <div class="uc" style="left:50%;animation-duration:9s;"></div>
+    <div class="uc" style="left:65%;animation-duration:11s;"></div>
+    <div class="uc" style="left:80%;animation-duration:13s;"></div>
+    <div class="uc" style="left:95%;animation-duration:10s;"></div>
+</div>
+
+<div class="container">
+    <div class="title">
+        <img src="uc.png" alt="UC Logo" class="title-logo">
+        ⚡ UC Station ⚡
+        <img src="uc.png" alt="UC Logo" class="title-logo">
+    </div>
+    <div class="slogan">المصداقية • السرعة • الأمانة</div>
+
+    <div class="cards">
+        <div class="card">
+            <img src="uc.png" class="uc-img">
+            <div>
+                <div class="uc-num">63 UC</div>
+                <div class="price">₪ 3.6</div>
+            </div>
+        </div>
+        <div class="card">
+            <img src="uc.png" class="uc-img">
+            <div>
+                <div class="uc-num">325 UC</div>
+                <div class="price">₪ 17</div>
+            </div>
+        </div>
+        <div class="card">
+            <img src="uc.png" class="uc-img">
+            <div>
+                <div class="uc-num">660 UC</div>
+                <div class="price">₪ 33</div>
+            </div>
+        </div>
+        <div class="card">
+            <img src="uc.png" class="uc-img">
+            <div>
+                <div class="uc-num">1800 UC</div>
+                <div class="price">₪ 82</div>
+            </div>
+        </div>
+        <div class="card">
+            <img src="uc.png" class="uc-img">
+            <div>
+                <div class="uc-num">2125 UC</div>
+                <div class="price">₪ 100</div>
+            </div>
+        </div>
+        <div class="card">
+            <img src="uc.png" class="uc-img">
+            <div>
+                <div class="uc-num">3250 UC</div>
+                <div class="price">₪ 175</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="payment-image">
+        <img src="payment-bar.jpg" alt="طرق الدفع">
+    </div>
+
+    <a href="https://www.facebook.com/UCstation" target="_blank" class="messenger-btn">
+    💬 UC Station | قناتنا
+    </a>
+</div>
+
+</body>
+</html>
